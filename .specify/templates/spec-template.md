@@ -5,6 +5,15 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
+## Constitution Check
+
+This feature specification must comply with the LLM Chat Constitution principles:
+- Code Quality Excellence: Clear, maintainable, and well-documented approach
+- Comprehensive Testing Standards: Testable user scenarios with defined acceptance criteria
+- User Experience Consistency: Consistent design and interaction patterns
+- Performance Requirements: Defined performance benchmarks and scalability considerations
+- Continuous Delivery & Reliability: Error handling and monitoring requirements
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

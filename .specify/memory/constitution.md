@@ -1,50 +1,40 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+Sync Impact Report:
+- Version change: [CONSTITUTION_VERSION] → 1.0.0
+- Modified principles: [PRINCIPLE_1_NAME] → I. Code Quality Excellence, [PRINCIPLE_2_NAME] → II. Comprehensive Testing Standards, [PRINCIPLE_3_NAME] → III. User Experience Consistency, [PRINCIPLE_4_NAME] → IV. Performance Requirements, [PRINCIPLE_5_NAME] → V. Continuous Delivery & Reliability
+- Section 2: [SECTION_2_NAME] → Additional Technical Constraints, [SECTION_3_NAME] → Development Workflow
+- Templates requiring updates: ⚠ pending - .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
+- Follow-up TODOs: [RATIFICATION_DATE]: Original adoption date unknown, needs determination
+-->
+# LLM Chat Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Code Quality Excellence
+All code must meet high quality standards with consistent formatting, clear documentation, and maintainable architecture. Code reviews are mandatory for all changes, and static analysis tools must pass before merging. We follow established style guides and ensure code is readable, modular, and follows the DRY principle.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Comprehensive Testing Standards
+Testing is non-negotiable and must include unit tests (targeting 90%+ coverage), integration tests, and end-to-end tests. All new features must be accompanied by appropriate tests. Tests must be fast, reliable, and deterministic. Test-driven development is encouraged for complex features to ensure quality from the start.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. User Experience Consistency
+User interfaces must maintain consistent design patterns, interactions, and accessibility standards. All user-facing features must follow the established design system. Cross-browser and cross-device compatibility is required. User experience changes must be validated through design reviews and user testing where appropriate.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Performance Requirements
+All features must meet defined performance benchmarks for response time, resource usage, and scalability. Performance testing is required for new features and major changes. Applications must load within 3 seconds on standard connections, and interactive elements must respond within 100ms. Performance regressions are not acceptable.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Continuous Delivery & Reliability
+Features must be developed with deployment in mind using CI/CD pipelines. Code must be production-ready before merging. Error handling and logging are required for all features. Applications must be resilient with appropriate fallbacks and graceful degradation. Monitoring and alerting are mandatory for production systems.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Technical Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Technology stack requirements include modern JavaScript/TypeScript for frontend, Node.js or Python for backend services, and established frameworks that have active communities. All external dependencies must undergo security review. Deployment follows containerization best practices with infrastructure as code.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Code reviews are required for all pull requests with at least one senior developer approval. Automated testing must pass before merging. Branch naming conventions follow feature/bugfix/hotfix prefixes. Commit messages follow conventional commits format. Security considerations are addressed during planning and development phases.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices and must be followed by all team members. Amendments require documentation, team approval, and migration planning where appropriate. All pull requests and code reviews must verify compliance with these principles. Complexity must be justified with clear value propositions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): Original adoption date unknown | **Last Amended**: 2025-10-15
