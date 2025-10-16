@@ -50,7 +50,7 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // 新增的现代化颜色
+        // 保留品牌的现代化颜色
         brand: {
           50: '#eef2ff',
           100: '#e0e7ff',

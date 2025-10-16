@@ -20,7 +20,7 @@ export default function RootLayout({
     <html lang="zh-CN">
       <body className={inter.className}>
         <AuthProvider>
-          <div className="flex flex-col min-h-screen bg-background">
+          <div className="flex flex-col min-h-screen bg-subtle-gradient">
             <Navbar />
             <main className="flex-grow">
               {children}

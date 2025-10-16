@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Select, SelectItem } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { SendHorizonal, MessageSquare, Trash2, Plus, Bot, User } from 'lucide-react';
@@ -240,7 +240,7 @@ export default function ChatPage() {
   // Don't render if still checking auth
   if (authLoading) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-brand/5 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-radial-subtle flex items-center justify-center p-4">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-tech-gradient"></div>
           <p className="mt-4 text-muted-foreground">加载中...</p>
@@ -340,90 +340,102 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="container mx-auto py-6 h-[calc(100vh-4rem)]">
-      <Card className="h-full border-0 shadow-none">
-        <CardHeader className="border-b">
-          <div className="flex justify-between items-center">
-            <div>
-              <CardTitle className="text-xl">AI 对话</CardTitle>
-              <CardDescription>
-                开始新的对话或继续现有对话
-              </CardDescription>
+      <div className="container mx-auto py-6 h-[calc(100vh-4rem)] flex flex-col">
+        <Card className="flex-grow flex flex-col border-0 shadow-none">
+          <CardHeader className="border-b">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <CardTitle className="text-xl">AI 对话</CardTitle>
+                <CardDescription>
+                  开始新的对话或继续现有对话
+                </CardDescription>
+              </div>
+              <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+                <Select value={llmConfigId} onValueChange={setLlmConfigId}>
+                  <SelectTrigger className="w-full sm:w-[180px]">
+                    <SelectValue placeholder="选择模型" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="config1">GPT-4</SelectItem>
+                    <SelectItem value="config2">Claude-3</SelectItem>
+                    <SelectItem value="config3">本地模型</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select value={knowledgeBaseId} onValueChange={setKnowledgeBaseId}>
+                  <SelectTrigger className="w-full sm:w-[180px]">
+                    <SelectValue placeholder="选择知识库" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="kb1">通用知识</SelectItem>
+                    <SelectItem value="kb2">公司文档</SelectItem>
+                    <SelectItem value="kb3">个人笔记</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-            <div className="flex space-x-2">
-              <Select value={llmConfigId} onValueChange={setLlmConfigId}>
-                <SelectItem value="config1">GPT-4</SelectItem>
-                <SelectItem value="config2">Claude-3</SelectItem>
-                <SelectItem value="config3">本地模型</SelectItem>
-              </Select>
-              <Select value={knowledgeBaseId} onValueChange={setKnowledgeBaseId}>
-                <SelectItem value="kb1">通用知识</SelectItem>
-                <SelectItem value="kb2">公司文档</SelectItem>
-                <SelectItem value="kb3">个人笔记</SelectItem>
-              </Select>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="p-0 h-[calc(100%-60px)]">
-          <div className="flex gap-0 h-full">
-            <div className="w-64 flex-shrink-0 border-r hidden md:block">
-              <ConversationSidebar 
-                currentConversationId={conversationId || undefined}
-                onConversationSelect={handleConversationSelect}
-                onNewConversation={handleNewConversation}
-              />
-            </div>
-            <div className="flex-grow flex flex-col min-w-0">
-              <div className="flex-grow mb-4 overflow-hidden">
-                <ScrollArea className="h-full p-4">
-                  <div className="space-y-6 max-w-3xl mx-auto">
-                    {messages.map((message) => (
-                      <ChatMessage 
-                        key={message.id} 
-                        content={message.content} 
-                        role={message.role} 
-                        timestamp={message.timestamp} 
-                      />
-                    ))}
-                    {isLoading && (
-                      <div className="flex justify-start">
-                        <div className="bg-muted text-foreground rounded-2xl rounded-bl-md p-4 max-w-[85%]">
-                          <div className="flex items-center">
-                            <Bot className="h-4 w-4 mr-2 text-muted-foreground" />
-                            <span className="text-sm">思考中...</span>
+          </CardHeader>
+          <CardContent className="flex-grow p-0 flex">
+            <div className="flex gap-0 h-full w-full">
+              <div className="w-64 flex-shrink-0 border-r hidden md:block">
+                <div className="h-full py-4">
+                  <ConversationSidebar 
+                    currentConversationId={conversationId || undefined}
+                    onConversationSelect={handleConversationSelect}
+                    onNewConversation={handleNewConversation}
+                  />
+                </div>
+              </div>
+              <div className="flex-grow flex flex-col min-w-0">
+                <div className="flex-grow overflow-hidden pt-4">
+                  <ScrollArea className="h-full px-4">
+                    <div className="space-y-6 max-w-3xl mx-auto pb-4">
+                      {messages.map((message) => (
+                        <ChatMessage 
+                          key={message.id} 
+                          content={message.content} 
+                          role={message.role} 
+                          timestamp={message.timestamp} 
+                        />
+                      ))}
+                      {isLoading && (
+                        <div className="flex justify-start">
+                          <div className="bg-muted text-foreground rounded-2xl rounded-bl-md p-4 max-w-[85%]">
+                            <div className="flex items-center">
+                              <Bot className="h-4 w-4 mr-2 text-muted-foreground" />
+                              <span className="text-sm">思考中...</span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    )}
-                    <div ref={messagesEndRef} />
+                      )}
+                      <div ref={messagesEndRef} />
+                    </div>
+                  </ScrollArea>
+                </div>
+                <div className="p-4 border-t">
+                  <div className="flex space-x-2 max-w-3xl mx-auto">
+                    <Input
+                      value={inputValue}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInputValue(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      placeholder="输入消息..."
+                      disabled={isLoading || !conversationId}
+                      className="flex-grow"
+                    />
+                    <Button 
+                      onClick={handleSendMessage} 
+                      disabled={isLoading || !conversationId || !inputValue.trim()}
+                      variant="default"
+                      size="icon"
+                      className="px-4 bg-tech-gradient hover:bg-tech-gradient-reverse text-white border-0"
+                    >
+                      <SendHorizonal className="h-4 w-4" />
+                    </Button>
                   </div>
-                </ScrollArea>
-              </div>
-              <div className="p-4 border-t">
-                <div className="flex space-x-2 max-w-3xl mx-auto">
-                  <Input
-                    value={inputValue}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInputValue(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder="输入消息..."
-                    disabled={isLoading || !conversationId}
-                    className="flex-grow"
-                  />
-                  <Button 
-                    onClick={handleSendMessage} 
-                    disabled={isLoading || !conversationId || !inputValue.trim()}
-                    variant="default"
-                    size="icon"
-                    className="px-4 bg-tech-gradient hover:bg-tech-gradient-reverse text-white border-0"
-                  >
-                    <SendHorizonal className="h-4 w-4" />
-                  </Button>
                 </div>
               </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+          </CardContent>
+        </Card>
+      </div>
   );
 }

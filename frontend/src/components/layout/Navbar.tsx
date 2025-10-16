@@ -1,12 +1,20 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { LogOut, User, Home, MessageCircle, Database, Settings, Menu, X } from 'lucide-react';
+import { LogOut, User, Home, MessageCircle, Database, Settings, Menu } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useState } from 'react';
 
 // 生成用户名首字母的背景颜色
 const getUserAvatarColor = (username: string) => {
@@ -33,8 +41,6 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // 检查当前路径是否激活
   const isActive = (path: string) => {
@@ -49,43 +55,16 @@ export default function Navbar() {
     setIsMenuOpen(false);
   };
 
-  // 处理鼠标进入事件
-  const handleMouseEnter = () => {
-    setIsDropdownOpen(true);
-  };
-
-  // 处理鼠标离开事件
-  const handleMouseLeave = () => {
-    // 添加延迟以确保用户有时间移动到dropdown菜单上
-    setTimeout(() => {
-      setIsDropdownOpen(false);
-    }, 150);
-  };
-
-  // 点击外部关闭下拉菜单
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
   // 导航项数据
   const navItems = [
     { href: '/', label: '首页', icon: Home },
-    { href: '/chat', label: '对话', icon: MessageCircle },
-    { href: '/knowledge-base', label: '知识库管理', icon: Database },
-    { href: '/llm-config', label: '大语言模型管理', icon: Settings },
+    { href: '/chat', label: '对话', icon: MessageCircle, variant: 'subtle' as const },
+    { href: '/knowledge-base', label: '知识库管理', icon: Database, variant: 'subtle' as const },
+    { href: '/llm-config', label: '大语言模型管理', icon: Settings, variant: 'subtle' as const },
   ];
 
   return (
-    <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-40 w-full">
+    <header className="border-b border-border/40 bg-tech-gradient glass-effect sticky top-0 z-40 w-full shadow-md">
       <div className="container flex h-16 items-center justify-between px-4">
         <div className="flex items-center space-x-6">
           <Link href="/" className="flex items-center space-x-2">
@@ -101,10 +80,12 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href} 
                   className={cn(
-                    'flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200',
+                    'flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 transform hover:scale-105',
                     isActive(item.href) 
-                      ? 'bg-brand text-brand-foreground shadow-md' 
-                      : 'text-foreground hover:bg-accent hover:text-accent-foreground hover:shadow-sm'
+                      ? 'bg-brand text-brand-foreground shadow-lg hover:shadow-xl' 
+                      : item.variant 
+                        ? buttonVariants({ variant: item.variant, className: 'bg-white/20 backdrop-blur-sm border-0 hover:shadow-md' })
+                        : 'text-foreground hover:bg-accent hover:text-accent-foreground hover:shadow-md bg-white/20 backdrop-blur-sm'
                   )}
                   onClick={closeMobileMenu}
                 >
@@ -124,82 +105,48 @@ export default function Navbar() {
             className="md:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <Menu className="h-6 w-6" />
           </Button>
           
           {user ? (
-            <div 
-              className="relative"
-              ref={dropdownRef}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                className={`flex items-center justify-center h-10 w-10 rounded-full text-white font-bold text-lg transition-all duration-300 transform hover:scale-110 hover:shadow-lg ${
-                  isDropdownOpen ? 'ring-4 ring-offset-2 ring-white ring-opacity-50' : ''
-                }`}
-                style={{ 
-                  backgroundColor: getUserAvatarColor(user.username),
-                  boxShadow: isDropdownOpen ? '0 0 0 4px white, 0 0 0 8px rgba(99, 102, 241, 0.5)' : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
-                }}
-              >
-                {getUserInitials(user.username)}
-              </button>
-              
-              {isDropdownOpen && (
-                <div 
-                  className="absolute right-0 mt-2 w-64 origin-top-right rounded-xl bg-gradient-to-br from-white to-gray-50 shadow-2xl ring-1 ring-black ring-opacity-10 z-50 overflow-hidden"
-                  onMouseEnter={handleMouseEnter}
-                  onMouseLeave={handleMouseLeave}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className="flex items-center justify-center h-10 w-10 rounded-full text-white font-bold text-lg transition-all duration-300 transform hover:scale-110 hover:shadow-lg hover:ring-2 hover:ring-white/50"
+                  style={{ 
+                    backgroundColor: getUserAvatarColor(user.username),
+                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
+                  }}
                 >
-                  <div className="px-4 py-4 bg-gradient-to-r from-brand/5 to-accent/5 border-b border-gray-200">
-                    <div className="flex items-center space-x-3">
-                      <div 
-                        className="flex items-center justify-center h-10 w-10 rounded-full text-white font-bold text-lg"
-                        style={{ backgroundColor: getUserAvatarColor(user.username) }}
-                      >
-                        {getUserInitials(user.username)}
-                      </div>
-                      <div className="flex flex-col">
-                        <p className="text-sm font-bold leading-none text-gray-900">{user.username}</p>
-                        <p className="text-xs leading-none text-gray-600 mt-1">
-                          {user.email}
-                        </p>
-                      </div>
-                    </div>
+                  {getUserInitials(user.username)}
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 bg-white/90 backdrop-blur-md rounded-xl shadow-lg border border-border/40" align="end">
+                <DropdownMenuLabel className="font-normal py-3">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-bold leading-none text-gray-900">{user.username}</p>
+                    <p className="text-xs leading-none text-gray-600 mt-1">
+                      {user.email}
+                    </p>
                   </div>
-                  
-                  <div className="py-1">
-                    <Link 
-                      href="/profile" 
-                      className="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r from-brand/5 to-accent/5 transition-colors duration-200"
-                      onClick={() => setIsDropdownOpen(false)}
-                    >
-                      <User className="mr-3 h-4 w-4 text-brand" />
-                      <span className="font-medium">个人信息</span>
-                    </Link>
-                  </div>
-                  
-                  <div className="border-t border-gray-100 mx-2"></div>
-                  
-                  <div className="py-1">
-                    <button
-                      onClick={() => {
-                        logout();
-                        setIsDropdownOpen(false);
-                      }}
-                      className="flex items-center w-full px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r from-red-50 to-orange-50 transition-colors duration-200"
-                    >
-                      <LogOut className="mr-3 h-4 w-4 text-red-500" />
-                      <span className="font-medium">退出登录</span>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-border/40" />
+                <DropdownMenuItem asChild>
+                  <Link href="/profile" className="cursor-pointer py-2 font-medium text-gray-700 hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors">
+                    <User className="mr-2 h-4 w-4" />
+                    <span>个人信息</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-border/40" />
+                <DropdownMenuItem onClick={logout} className="cursor-pointer py-2 font-medium text-gray-700 hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>退出登录</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
-            <Link href="/auth/login" passHref>
-              <Button variant="default">登录</Button>
+            <Link href="/auth/login" className={buttonVariants({ variant: 'default' })}>
+              登录
             </Link>
           )}
         </div>
@@ -207,7 +154,7 @@ export default function Navbar() {
       
       {/* 移动端导航菜单 */}
       {isMenuOpen && (
-        <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="md:hidden border-t border-border/40 bg-tech-gradient glass-effect">
           <div className="container px-4 py-3 space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -216,10 +163,12 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href} 
                   className={cn(
-                    'flex items-center px-3 py-3 rounded-lg text-base font-medium transition-all duration-200',
+                    'flex items-center px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 transform hover:scale-105',
                     isActive(item.href) 
-                      ? 'bg-brand text-brand-foreground shadow-md' 
-                      : 'text-foreground hover:bg-accent hover:text-accent-foreground hover:shadow-sm'
+                      ? 'bg-brand text-brand-foreground shadow-lg hover:shadow-xl' 
+                      : item.variant 
+                        ? buttonVariants({ variant: item.variant, className: 'bg-white/20 backdrop-blur-sm border-0 hover:shadow-md text-base' })
+                        : 'text-foreground hover:bg-accent hover:text-accent-foreground hover:shadow-md bg-white/20 backdrop-blur-sm'
                   )}
                   onClick={closeMobileMenu}
                 >
@@ -228,6 +177,57 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            
+            {user ? (
+              <div className="pt-4 border-t border-border/40">
+                <div className="flex items-center space-x-3 px-3 py-2">
+                  <div 
+                    className="flex items-center justify-center h-10 w-10 rounded-full text-white font-bold text-lg"
+                    style={{ backgroundColor: getUserAvatarColor(user.username) }}
+                  >
+                    {getUserInitials(user.username)}
+                  </div>
+                  <div className="flex flex-col">
+                    <p className="text-sm font-bold leading-none text-gray-900">{user.username}</p>
+                    <p className="text-xs leading-none text-gray-600 mt-1">
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="pt-2 space-y-1">
+                  <Link 
+                    href="/profile" 
+                    className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
+                    onClick={closeMobileMenu}
+                  >
+                    <User className="mr-3 h-4 w-4" />
+                    <span>个人信息</span>
+                  </Link>
+                  
+                  <button
+                    onClick={() => {
+                      logout();
+                      closeMobileMenu();
+                    }}
+                    className="flex items-center w-full px-3 py-2 text-sm font-medium text-gray-700 hover:bg-accent hover:text-accent-foreground rounded-lg transition-colors"
+                  >
+                    <LogOut className="mr-3 h-4 w-4" />
+                    <span>退出登录</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="pt-4 border-t border-border/40">
+                <Link 
+                  href="/auth/login" 
+                  className={buttonVariants({ variant: 'default', className: 'w-full' })}
+                  onClick={closeMobileMenu}
+                >
+                  登录
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
