@@ -1,7 +1,7 @@
 'use client';
 
 // Authentication hook for managing user session
-import { useState, useEffect, createContext, useContext, ReactNode } from 'react';
+import React, { useState, useEffect, createContext, useContext, ReactNode } from 'react';
 import apiClient from '../services/api';
 
 interface User {

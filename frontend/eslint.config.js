@@ -1,15 +1,15 @@
-{
-  "extends": [
+module.exports = {
+  extends: [
     "next/core-web-vitals",
     "@typescript-eslint/recommended"
   ],
-  "parser": "@typescript-eslint/parser",
-  "plugins": [
+  parser: "@typescript-eslint/parser",
+  plugins: [
     "@typescript-eslint"
   ],
-  "rules": {
+  rules: {
     "@typescript-eslint/no-unused-vars": "error",
     "@typescript-eslint/explicit-function-return-type": "warn",
     "@typescript-eslint/no-explicit-any": "warn"
   }
-}
+};

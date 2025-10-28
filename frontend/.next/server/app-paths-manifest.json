@@ -1,6 +1,14 @@
 {
-  "/page": "app/page.js",
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/auth/forgot-password/page": "app/auth/forgot-password/page.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/auth/logout/page": "app/auth/logout/page.js",
+  "/auth/register/page": "app/auth/register/page.js",
   "/chat/page": "app/chat/page.js",
+  "/knowledge-base/page": "app/knowledge-base/page.js",
   "/llm-config/page": "app/llm-config/page.js",
-  "/knowledge-base/page": "app/knowledge-base/page.js"
+  "/page": "app/page.js",
+  "/profile/page": "app/profile/page.js",
+  "/test/page": "app/test/page.js"
 }

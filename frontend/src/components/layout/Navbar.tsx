@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 // 生成用户名首字母的背景颜色
 const getUserAvatarColor = (username: string) => {

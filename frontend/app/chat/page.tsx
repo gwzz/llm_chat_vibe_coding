@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -237,10 +237,28 @@ export default function ChatPage() {
     }
   }, [token, authLoading, router]);
 
+  // Load conversation messages if conversationId changes
+  useEffect(() => {
+    if (conversationId) {
+      loadConversation(conversationId);
+    } else {
+      // Clear messages for new conversation
+      setMessages([]);
+    }
+  }, [conversationId]);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
   // Don't render if still checking auth
   if (authLoading) {
-  return (
-    <div className="min-h-screen bg-radial-subtle flex items-center justify-center p-4">
+    return (
+      <div className="min-h-screen bg-radial-subtle flex items-center justify-center p-4">
         <div className="text-center">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-tech-gradient"></div>
           <p className="mt-4 text-muted-foreground">加载中...</p>
@@ -254,16 +272,6 @@ export default function ChatPage() {
     return null; // Will redirect via useEffect
   }
 
-  // Load conversation messages if conversationId changes
-  useEffect(() => {
-    if (conversationId) {
-      loadConversation(conversationId);
-    } else {
-      // Clear messages for new conversation
-      setMessages([]);
-    }
-  }, [conversationId]);
-
   const loadConversation = async (id: string) => {
     try {
       setIsLoading(true);
@@ -275,14 +283,6 @@ export default function ChatPage() {
       setIsLoading(false);
     }
   };
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
 
   const handleSendMessage = async () => {
     if (!inputValue.trim() || !conversationId) return;

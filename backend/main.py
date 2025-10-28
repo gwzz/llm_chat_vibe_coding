@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.api.conversation_router import router as conversation_router
 from src.api.llm_config_router import router as llm_config_router
 from src.api.auth_router import router as auth_router
+from src.api.knowledge_base_router import router as knowledge_base_router
 from src.api.websocket_router import websocket_endpoint
 from src.core.database import engine, Base
 from src.core.config import settings
@@ -39,6 +40,7 @@ app.add_middleware(
 app.include_router(conversation_router)
 app.include_router(llm_config_router)
 app.include_router(auth_router)
+app.include_router(knowledge_base_router)
 
 # Add websocket endpoint
 @app.websocket("/ws/{conversation_id}")
